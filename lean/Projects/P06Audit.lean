@@ -1,0 +1,15 @@
+import OptoFormalWave2.MyopiaTolerance
+import Projects.P06
+
+#print axioms OptoFormalWave2.physical_photopic_blackout_and_bridge
+#print axioms OptoFormalWave2.concentric_treat_frac_bounds_mono
+#print axioms OptoFormalWave2.accommodative_lag_sign_flip_iff
+#print axioms OptoFormalWave2.coherent_strehl_strictly_below_geometric
+#print axioms OptoFormalWave2.coherent_amplitude_envelope
+#print axioms OptoFormalWave2.decentration_dose_loss
+#print axioms OptoFormalWave2.witness_5mm_dual_focus_strehl
+
+#print axioms Projects.P06.bridge_p06_candidate_matches_wave2
+#print axioms Projects.P06.bridge_p06_lag_sign_flip_iff
+#print axioms Projects.P06.bridge_p06_coherent_strehl_below_geometric
+#print axioms Projects.P06.bridge_p06_pupil_dilation_increases_dose

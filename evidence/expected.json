@@ -1,0 +1,27 @@
+{
+  "schema": "optoformal.expected.v1",
+  "project": "P06",
+  "tolerances": {
+    "frozen_analytical_abs_err_max": 1e-12,
+    "parseval_energy_rel_err_max": 1e-12,
+    "phase_disable_strehl_ratio_min": 5.0,
+    "fourier_mtf_gci_fine_rel_max": 0.01,
+    "df_cl_strehl_5mm_max": 0.25,
+    "df_cl_secondary_peak_min_D": 1.5,
+    "df_cl_secondary_peak_max_D": 2.5,
+    "la_spec_secondary_peak_min_D": 2.8,
+    "la_spec_secondary_peak_max_D": 4.2
+  },
+  "frozen_parameters": {
+    "wavelength_nm": 555.0,
+    "carrier_diam_mm": 3.0,
+    "ref_pupil_diam_mm": 5.0,
+    "exact_treat_frac_5mm": 0.64,
+    "exact_coherent_strehl_5mm": 0.1296,
+    "df_cl_add_D": 2.00,
+    "la_spec_add_D": 3.50,
+    "la_spec_lenslet_diam_mm": 1.0,
+    "la_spec_pitch_mm": 1.4,
+    "ref_spatial_freq_cpd": 15.0
+  }
+}

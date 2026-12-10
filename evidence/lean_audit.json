@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "wave2_myopia_count": 7,
+  "p06_bridge_count": 4,
+  "total_audited_count": 11,
+  "wave2_myopia_axioms": {
+    "OptoFormalWave2.physical_photopic_blackout_and_bridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave2.concentric_treat_frac_bounds_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave2.accommodative_lag_sign_flip_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave2.coherent_strehl_strictly_below_geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave2.coherent_amplitude_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave2.decentration_dose_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave2.witness_5mm_dual_focus_strehl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "p06_bridge_axioms": {
+    "Projects.P06.bridge_p06_candidate_matches_wave2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P06.bridge_p06_lag_sign_flip_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P06.bridge_p06_coherent_strehl_below_geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P06.bridge_p06_pupil_dilation_increases_dose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "static_wrapper": {
+    "certificate_sha256": "77bd3662ad74a7f58fd699a6ddf9ef2d3f0e303b4aea894b34b6d0a8f8948500",
+    "wrapper_sha256": "e3d5288f0a892ab1564707f6b453a1352165564447ab42d1507fa67d0a7f32c8",
+    "deterministic_transform_verified": true
+  }
+}
