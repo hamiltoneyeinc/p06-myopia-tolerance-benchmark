@@ -325,9 +325,12 @@ def check_gates():
     require(receipt["all_passed"] and all(check["passed"] for check in receipt["checks"]), "all stored gates passed")
     require(len(receipt["checks"]) == 10, "ten stored gates")
     require(results == receipt["metrics"], "results.json equals the metrics of the replay receipt")
-    worst = max(run["parseval"] for design in NAMES
-                for run in pupil_sweep(design) + focus_sweep(design) + shift_sweep(design)
-                + [simulate(design, samples) for samples in (64, 128, 256)])
+    worst = max(
+        [run["parseval"] for design in NAMES
+         for run in pupil_sweep(design) + focus_sweep(design) + shift_sweep(design)
+         + [simulate(design, samples) for samples in (64, 128, 256)]]
+        + [simulate("df", 128, treat=False)["parseval"]]
+    )
     limit = limits["parseval_energy_rel_err_max"]
     require(max(worst, stored("parseval_max_err")) <= limit, "Parseval residuals within the gate")
     require(stored("phase_recovery_ratio") >= limits["phase_disable_strehl_ratio_min"], "phase gate")

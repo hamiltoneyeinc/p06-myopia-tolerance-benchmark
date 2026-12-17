@@ -133,7 +133,7 @@
     "Lean 4",
   ),
   abstract: [
-    Myopia-control lenses add treatment zones of relative plus power to a distance correction. How much treatment the pupil samples, and how much distance contrast remains, depends on pupil size, lens position, and accommodative lag. We provide a bench-testable optical benchmark and make no claim about eye growth. Lean 4 proofs linked to FormalGen show that a centered two-zone lens delivers no treatment until the pupil outgrows the central carrier, and that treatment-zone defocus stays myopic if and only if lag is below the add. They also show that the asymptotic coherent on-axis intensity $(1 - f_t)^2$ lies strictly below the carrier area fraction $1 - f_t$ at any partial treatment fill $f_t$. A Fourier simulation at 555 nm compares two synthetic pupil masks: a single-annulus dual-focus contact lens (DF-CL, +2.00 D) and a circular-lenslet array (LA-Spec, +3.50 D). At a 5.0 mm pupil, the DF-CL Strehl ratio is #R(data, "df_5mm_strehl_fourier"), near the coherent limit of #R(data, "df_5mm_scoh_exact") and far below the area fraction of #R(data, "df_5mm_geom_exact"). LA-Spec keeps #R(data, "la_over_df_mtf15_ratio") times the contrast at 15 cycles per degree, but its fill is much smaller (#R(data, "la_5mm_ft_num") against #R(data, "df_5mm_ft_num")). A 2.0 mm shift cuts DF-CL fill by #R(data, "df_dec_drop_pct")% and raises LA-Spec fill by #R(data, "la_dec_gain_pct")%. At 2.5 D of lag, the DF-CL ring turns hyperopic while the lenslets stay myopic. Neither mask models a commercial product or shows clinical efficacy. Manufactured lenses require optical-bench measurements in a model eye.
+    Myopia-control lenses add treatment zones of relative plus power to a distance correction. How much treatment the pupil samples, and how much distance contrast remains, depends on pupil size, lens position, and accommodative lag. We provide a bench-testable optical benchmark and make no claim about eye growth. Lean 4 proofs linked to FormalGen show that a centered two-zone lens delivers no treatment until the pupil outgrows the central carrier, and that when treatment fill is positive, treatment-zone defocus stays myopic if and only if lag is below the add. They also show that the asymptotic coherent on-axis intensity $(1 - f_t)^2$ lies strictly below the carrier area fraction $1 - f_t$ at any partial treatment fill $f_t$. A Fourier simulation at 555 nm compares two synthetic pupil masks: a single-annulus dual-focus contact lens (DF-CL, +2.00 D) and a circular-lenslet array (LA-Spec, +3.50 D). At a 5.0 mm pupil, the DF-CL Strehl ratio is #R(data, "df_5mm_strehl_fourier"), near the coherent limit of #R(data, "df_5mm_scoh_exact") and far below the area fraction of #R(data, "df_5mm_geom_exact"). LA-Spec keeps #R(data, "la_over_df_mtf15_ratio") times the contrast at 15 cycles per degree, but its fill is much smaller (#R(data, "la_5mm_ft_num") against #R(data, "df_5mm_ft_num")). A 2.0 mm shift cuts DF-CL fill by #R(data, "df_dec_drop_pct")% and raises LA-Spec fill by #R(data, "la_dec_gain_pct")%. At 2.5 D of lag, the DF-CL ring turns hyperopic while the lenslets stay myopic. Neither mask models a commercial product or shows clinical efficacy. Manufactured lenses require optical-bench measurements in a model eye.
   ],
 )
 
@@ -206,7 +206,7 @@ The library module `OptoFormalWave2.MyopiaTolerance` proves #R(data, "wave2_myop
 
 The bridges cover the output formulas, pupil dilation, the lag sign, and the coherent ordering. The zero-overlap theorem, the amplitude envelope, and the overlap-loss identity are library results without a bridge. When $L_"lag" = "Add"_t$ or $f_t = 0$, $Phi_"dose"$ is zero by definition, and Lean has no separate theorem for that case.
 
-Two limits matter below. First, the FormalGen domain starts at $R_p = 2.0$ mm, so a 3.0 mm pupil ($R_p = 1.5$ mm) is covered by the piecewise library theorem only. At that size, a centered lens with $r_c = 1.5$ mm has zero treatment overlap and an unobstructed distance carrier. Second, the dilation theorem assumes that everything beyond $r_c$ is treatment. It therefore applies to the DF-CL mask only up to a 5.0 mm pupil, where the outer distance carrier begins. The overlap-loss identity is also conditional. It does not say that a displacement lowers the fill.
+Two limits matter below. First, the FormalGen domain starts at $R_p = 2.0$ mm, so a 3.0 mm pupil ($R_p = 1.5$ mm) lies outside the FormalGen domain and is covered by the library theorems (`physical_photopic_blackout_and_bridge`, and at equality $R_p = r_c$ also `concentric_treat_frac_bounds_mono`). At that size, a centered lens with $r_c = 1.5$ mm has zero treatment overlap and an unobstructed distance carrier. Second, the dilation theorem assumes that everything beyond $r_c$ is treatment. It therefore applies to the DF-CL mask only up to a 5.0 mm pupil, where the outer distance carrier begins. The overlap-loss identity is also conditional. It does not say that a displacement lowers the fill.
 
 = Wave-Optics Method
 
@@ -279,16 +279,16 @@ The LA-Spec values increase monotonically, but the second change is larger than 
     table.header([*Quantity*], [*DF-CL \ (+2.00 D)*], [*LA-Spec \ (+3.50 D)*], [*Basis*]),
     midrule,
     [Treatment fill $f_t$], [#R(data, "df_5mm_ft_num") (#fixed(fill_df, 4))], [#R(data, "la_5mm_ft_num") (#fixed(fill_la, 4))], [256×256 mask],
-    [Distance Strehl ratio], R(data, "df_5mm_strehl_fourier"), R(data, "la_5mm_strehl_fourier"), [256×256 FFT],
+    [Distance Strehl ratio], R(data, "df_5mm_strehl_fourier"), R(data, "la_5mm_strehl_fourier"), [256×256 mask, 1024×1024 FFT],
     [Coherent limit $(1 - f_t)^2$], R(data, "df_5mm_scoh_exact"), R(data, "la_5mm_scoh_asymp"), [exact geometry (DF-CL), sampled fill (LA-Spec)],
     [Carrier area fraction $1 - f_t$], R(data, "df_5mm_geom_exact"), fixed(1 - fill_la, 2), [as above],
-    [Distance MTF(15 cpd)], R(data, "df_5mm_mtf15"), R(data, "la_5mm_mtf15"), [256×256 FFT],
+    [Distance MTF(15 cpd)], R(data, "df_5mm_mtf15"), R(data, "la_5mm_mtf15"), [256×256 mask, 1024×1024 FFT],
     midrule,
-    [Through-focus maximum, MTF(15 cpd)], [#R(data, "df_sec_peak_mtf15") at \ +#R(data, "df_sec_peak_D") D], [#R(data, "la_sec_peak_mtf15") at \ +#R(data, "la_sec_peak_D") D], [128×128 FFT, 0.25 D steps, limited search range],
+    [Through-focus maximum, MTF(15 cpd)], [#R(data, "df_sec_peak_mtf15") at \ +#R(data, "df_sec_peak_D") D], [#R(data, "la_sec_peak_mtf15") at \ +#R(data, "la_sec_peak_D") D], [128×128 mask, 512×512 FFT, 0.25 D steps, limited search range],
     midrule,
     [Fill, centered and at 2.0 mm shift], [#R(data, "df_dec0_ft"), #R(data, "df_dec2_ft")], [#R(data, "la_dec0_ft"), #R(data, "la_dec2_ft")], [128×128 mask],
     [Relative change in fill], [−#R(data, "df_dec_drop_pct")%], [+#R(data, "la_dec_gain_pct")%], [unrounded fills],
-    [Distance MTF(15 cpd) at 2.0 mm shift], R(data, "df_dec2_mtf15"), R(data, "la_dec2_mtf15"), [128×128 FFT],
+    [Distance MTF(15 cpd) at 2.0 mm shift], R(data, "df_dec2_mtf15"), R(data, "la_dec2_mtf15"), [128×128 mask, 512×512 FFT],
     midrule,
     [$Phi_"dose"$ at 0 D lag (D)], [+#R(data, "lag_0_df_dose")], [+#R(data, "lag_0_la_dose")], [formula on 256×256 fill],
     [$Phi_"dose"$ at 1.5 D lag (D)], [+#R(data, "lag_1p5_df_dose")], [+#R(data, "lag_1p5_la_dose")], [formula on 256×256 fill],
@@ -300,7 +300,7 @@ The LA-Spec values increase monotonically, but the second change is larger than 
 
 == Coherent Limit
 
-At a 5.0 mm pupil, the simulated DF-CL Strehl ratio is #R(data, "df_5mm_strehl_fourier"). It tracks the coherent limit of #R(data, "df_5mm_scoh_exact") and not the carrier area fraction of #R(data, "df_5mm_geom_exact") (@fig:strehl(a)). It equals #share_pct% of that fraction, a factor of #R(data, "df_5mm_geom_over_fourier") lower. The excess of #excess over the coherent limit is the residual field of a ring with finite add, as the closed form above confirms.
+At a 5.0 mm pupil, the simulated DF-CL Strehl ratio is #R(data, "df_5mm_strehl_fourier"). It tracks the coherent limit of #R(data, "df_5mm_scoh_exact") and not the carrier area fraction of #R(data, "df_5mm_geom_exact") (@fig:strehl(a)). It equals #share_pct% of that fraction, a factor of #R(data, "df_5mm_geom_over_fourier") lower. The excess of #excess in normalized intensity over the coherent limit arises from the residual field of a ring with finite add, as the closed form above confirms.
 
 The limit is asymptotic and is not a bound. LA-Spec has a Strehl ratio of #R(data, "la_5mm_strehl_fourier"), which lies _below_ its coherent limit of #R(data, "la_5mm_scoh_asymp"). A residual treatment-zone field can add to the carrier field or subtract from it, and the amplitude envelope in @tbl:theorems allows both.
 
@@ -313,7 +313,7 @@ Pupil size changes the result in both directions. At 3.0 mm, both centered masks
 
 == Through-Focus Response
 
-Centered LA-Spec has a distance MTF(15 cpd) of #R(data, "la_5mm_mtf15"), which is #R(data, "la_over_df_mtf15_ratio") times the DF-CL value of #R(data, "df_5mm_mtf15"). Its lower fill (#R(data, "la_5mm_ft_num") against #R(data, "df_5mm_ft_num")) is a primary driver. The comparison does not show that lenslets are better than rings at equal fill.
+Centered LA-Spec has a distance MTF(15 cpd) of #R(data, "la_5mm_mtf15"), which is #R(data, "la_over_df_mtf15_ratio") times the DF-CL value of #R(data, "df_5mm_mtf15"). Its fill is also much lower (#R(data, "la_5mm_ft_num") against #R(data, "df_5mm_ft_num")), and add power and zone layout differ at the same time. This unmatched configuration contrast cannot rank those factors or show that lenslets preserve more contrast than rings at equal fill.
 
 Through focus, the order reverses (@fig:strehl(b)). The coaxial DF-CL ring forms a distinct maximum of #R(data, "df_sec_peak_mtf15") at +#R(data, "df_sec_peak_D") D, which is higher than the distance value of the same lens. LA-Spec shows only a low sampled feature of #R(data, "la_sec_peak_mtf15") at +#R(data, "la_sec_peak_D") D.
 
@@ -334,9 +334,9 @@ The rise occurs because the shift moves the clear zone toward the pupil edge. It
 
 == Accommodative Lag
 
-@fig:shift(b) applies the formula for $Phi_"dose"$ to the sampled fills. It is algebra and not a wave-optics simulation of accommodation. At zero lag, the DF-CL metric is +#R(data, "lag_0_df_dose") D and the LA-Spec metric +#R(data, "lag_0_la_dose") D. At 1.5 D they are nearly equal. At 2.5 D, the DF-CL ring has turned hyperopic (#signed(R(data, "lag_2p5_df_dose")) D), while the LA-Spec lenslets stay myopic (+#R(data, "lag_2p5_la_dose") D). In both designs, the distance carrier then has a hyperopic defocus of $-2.50$ D.
+@fig:shift(b) applies the formula for $Phi_"dose"$ to the sampled fills. It is algebra and not a wave-optics simulation of accommodation. At zero lag, the DF-CL metric is +#R(data, "lag_0_df_dose") D and the LA-Spec metric +#R(data, "lag_0_la_dose") D. At 1.5 D they are nearly equal. At 2.5 D, local treatment-zone defocus $D_"net"$ is −0.50 D in the DF-CL ring (area-weighted $Phi_"dose" =$ #signed(R(data, "lag_2p5_df_dose")) D) and +1.00 D in the LA-Spec lenslets (area-weighted $Phi_"dose" = +$#R(data, "lag_2p5_la_dose") D). In both designs, the distance carrier then has a hyperopic defocus of −2.50 D.
 
-At a given lag, the sign depends on the add and not on the layout. LA-Spec is not an annulus, so its sign change rests on the library theorem, which holds for any positive fill and any lag, and not on the FormalGen bridge. Its zero crossing at 3.50 D also lies outside the FormalGen lag domain of 0 to 3.0 D.
+When treatment fill is positive, the sign of $Phi_"dose"$ at a given lag depends on the add and not on the layout. LA-Spec is not an annulus, so its sign change rests on the library theorem, which holds for any positive fill and any lag, and not on the FormalGen bridge. Its zero crossing at 3.50 D also lies outside the FormalGen lag domain of 0 to 3.0 D.
 
 = Scope and Limits
 
@@ -374,9 +374,9 @@ A treatment zone costs more on-axis distance intensity than its area suggests. T
 
 The proofs also separate two questions that are easily merged. Geometry decides how much of the pupil receives treatment. The add alone decides at what lag the treatment changes sign. More fill cannot restore myopic defocus in a zone whose add is smaller than the lag, and a high add contributes little to $Phi_"dose"$ when the pupil samples little of the zone.
 
-Position is the third variable, and its effect depends on the layout. A centered ring loses fill when it moves, while a lattice with a central clear zone can gain it. A tolerance stated only as a decentration in millimeters is therefore incomplete without the zone map and the direction of the shift.
+Position is the third variable, and its effect depends on the layout and pupil size. At the 5.0 mm pupil studied here, shifting the centered ring lowers fill while shifting the lattice raises it; at a 3.0 mm pupil, shifting the same ring moves treatment into the pupil instead. A tolerance stated only as a decentration in millimeters is therefore incomplete without the pupil diameter, zone map, and shift direction.
 
-The benchmark makes its own failure testable. We propose that PSF and MTF be measured in a model eye at several pupil diameters, with controlled lateral shifts and known wavelength. A ring lens whose on-axis Strehl ratio followed the area fraction would contradict the coherent model. A matched comparison of rings and lenslets at equal fill and equal add would answer the design question that this study leaves open.
+The benchmark makes its own failure testable. We propose that PSF and MTF be measured in a model eye at several pupil diameters, with controlled lateral shifts and known wavelength. For the +2.00 D ring at 555 nm and a 5.0 mm pupil, where the residual treatment field is small, a measured on-axis Strehl ratio tracking the carrier area fraction (#R(data, "df_5mm_geom_exact")) rather than the finite-ring coherent prediction (#R(data, "df_5mm_strehl_fourier")) would contradict the coherent scalar model; narrower annuli near the 3.0 mm carrier edge carry a larger residual field and must be compared against the finite-ring integral rather than the asymptotic square law. A matched comparison of rings and lenslets at equal fill and equal add would answer the design question that this study leaves open.
 
 = Disclosures and Availability
 
@@ -384,7 +384,7 @@ The benchmark makes its own failure testable. We propose that PSF and MTF be mea
 
 *Commercial disclosures.* The author is developing separate proprietary software that scores the optical tolerance of multiple designs for research and development. That software is not part of this release. The repository also offers a paid benchmark pack, described in `README.md` and `LICENSE-COMMERCIAL.md`.
 
-*Availability.* Proofs, axiom audits, simulation code, a demonstration script, and receipts are released under Apache-2.0 at #link(repo) and on Zenodo (#doi_link("10.5281/zenodo.25332921")\; concept DOI #doi_link("10.5281/zenodo.25052809")). FormalGen is at #link("https://github.com/lamm-mit/FormalGen").
+*Availability.* Proofs, axiom audits, simulation code, a demonstration script, and receipts are distributed under Apache-2.0 at #link(repo) (Zenodo DOI #doi_link("10.5281/zenodo.25332921")\; concept DOI #doi_link("10.5281/zenodo.25052809")). FormalGen is at #link("https://github.com/lamm-mit/FormalGen").
 
 *Missing build inputs.* The public tree does not contain everything needed to rebuild the proofs or replay the full study. Rebuilding the proofs also requires a Lean project with Mathlib and FormalGen's `Static` module. The full replay also requires the replay script (`verify_p06.sh`), the FormalGen model file (`formalgen_p06.py`) and its driver summary, and the sandbox runner. The study driver contains fixed workstation paths. The simulation worker, `sim/p06_sandbox_worker.py`, runs on its own with JAX when it is given an output path. The raw solver output (`sandbox_raw.json`) is not included, so only its digest and the rounded values in `evidence/results.json` are public. The four-decimal fills in @tbl:benchmark and the LA-Spec values at +1.00 and +3.50 D come from that output.
 
@@ -407,7 +407,7 @@ The figure script reruns the sweeps with a NumPy port of the worker, because the
 - *Coherent limit.* Version 1.0.0 listed the LA-Spec Strehl ratio and its coherent limit without noting that the first lies below the second.
 - *Convergence label.* The receipts and the review record call the LA-Spec sequence non-monotone. It is monotone, but its changes grow. The receipt key is preserved.
 - *Checks.* The Strehl ratio of 1.000 without treatment phase follows from the normalization. The closed-form Strehl ratio of the ring is new in this version. The clear-pupil MTF is close to theory (#R(data, "df_3mm_mtf15") against #fixed(clear_mtf, 4)), which v1.0.0 called matching.
-- *Lag crossing.* Version 1.0.0 attributed the LA-Spec zero crossing to algebraic extension. The library theorem covers it directly.
+- *Lag crossing.* Version 1.0.0 described the LA-Spec sign change beyond the 3.0 D FormalGen lag cap as algebraic extension. In `OptoFormalWave2.MyopiaTolerance`, `accommodative_lag_sign_flip_iff` proves the strict sign equivalences for all positive fills and lags, while zero $Phi_"dose"$ at $L_"lag" = "Add"_t$ follows directly from the definition.
 - *Formulas.* The Strehl normalization and the MTF definition were typeset incorrectly in the v1.0.0 PDF.
 - *Availability.* Version 1.0.0 said that the materials were available upon request. They are public.
 - *Figures.* @fig:masks is new. Panel (c) of @fig:shift replaces an inset that showed the DF-CL grids only.
