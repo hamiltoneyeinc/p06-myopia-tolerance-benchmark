@@ -1,0 +1,121 @@
+marom2026:
+  type: misc
+  author:
+    - "Marom, Lee"
+    - "Buehler, Markus J."
+  title: "FormalGen: Agentic formalization and verification of physical mechanisms for compositional design"
+  publisher: "arXiv:2611.41809, posted November 30, 2026"
+  date: 2026
+  url: "https://arxiv.org/abs/2611.41809"
+  note: "Code: https://github.com/lamm-mit/FormalGen (Apache-2.0)"
+
+chamberlain2019:
+  type: article
+  author:
+    - "Chamberlain, P."
+    - "Peixoto-de-Matos, S. C."
+    - "Logan, N. S."
+    - "Ngo, C."
+    - "Jones, D."
+    - "Young, G."
+  title: "A 3-year randomized clinical trial of MiSight lenses for myopia control"
+  parent:
+    type: periodical
+    title: "Optometry and Vision Science"
+    volume: 96
+    issue: 8
+  date: 2019
+  page-range: 556-567
+  serial-number:
+    doi: "10.1097/OPX.0000000000001410"
+    pmid: "31343513"
+
+lam2020:
+  type: article
+  author:
+    - "Lam, C. S. Y."
+    - "Tang, W. C."
+    - "Tse, D. Y."
+    - "Lee, R. P. K."
+    - "Chun, R. K. M."
+    - "Hasegawa, K."
+    - "Qi, H."
+    - "Hatanaka, T."
+    - "To, C. H."
+  title: "Defocus Incorporated Multiple Segments (DIMS) spectacle lenses slow myopia progression: a 2-year randomised clinical trial"
+  parent:
+    type: periodical
+    title: "British Journal of Ophthalmology"
+    volume: 104
+    issue: 3
+  date: 2020
+  page-range: 363-368
+  serial-number:
+    doi: "10.1136/bjophthalmol-2018-313739"
+    pmid: "31142465"
+    pmcid: "PMC7041503"
+
+bao2022:
+  type: article
+  author:
+    - "Bao, J."
+    - "Huang, Y."
+    - "Li, X."
+    - "Yang, A."
+    - "Zhou, F."
+    - "Wu, J."
+    - "Wang, C."
+    - "Li, Y."
+    - "Lim, E. W."
+    - "Spiegel, D. P."
+    - "Drobe, B."
+    - "Chen, H."
+  title: "Spectacle lenses with aspherical lenslets for myopia control vs single-vision spectacle lenses: a randomized clinical trial"
+  parent:
+    type: periodical
+    title: "JAMA Ophthalmology"
+    volume: 140
+    issue: 5
+  date: 2022
+  page-range: 472-478
+  serial-number:
+    doi: "10.1001/jamaophthalmol.2022.0401"
+    pmid: "35357402"
+    pmcid: "PMC8972151"
+
+wallman2004:
+  type: article
+  author:
+    - "Wallman, J."
+    - "Winawer, J."
+  title: "Homeostasis of eye growth and the question of myopia"
+  parent:
+    type: periodical
+    title: "Neuron"
+    volume: 43
+    issue: 4
+  date: 2004
+  page-range: 447-468
+  serial-number:
+    doi: "10.1016/j.neuron.2004.08.008"
+    pmid: "15312645"
+
+celik2008:
+  type: article
+  author:
+    - "Celik, Ismail B."
+    - "Ghia, Urmila"
+    - "Roache, Patrick J."
+    - "Freitas, Christopher J."
+    - "Coleman, Hugh W."
+    - "Raad, Peter E."
+  title: "Procedure for estimation and reporting of uncertainty due to discretization in CFD applications"
+  parent:
+    type: periodical
+    title: "Journal of Fluids Engineering"
+    volume: 130
+    issue: 7
+  date: 2008
+  page-range: "078001"
+  serial-number:
+    doi: "10.1115/1.2960953"
