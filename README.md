@@ -6,7 +6,7 @@
 
 [Paper (PDF)](paper/paper.pdf) · [Typst source](paper/paper.typ) · [Figure script](paper/make_figures.py) · [Results](evidence/results.json) · [Expected gates](evidence/expected.json) · [Historical receipt](evidence/receipt.json) · [Lean audit](evidence/lean_audit.json) · [Demo](demo/myopia_benchmark_demo.py) · [Lean proofs](lean/) · [License](LICENSE)
 
-- **Preprint PDF (9 pages, v1.1.0):** [`paper/paper.pdf`](paper/paper.pdf) (SHA-256 `d17c4736069fc7cfc36ecba97075137718590ab3461a178d68fd18d680b528d3`)
+- **Preprint PDF (9 pages, v1.1.0):** [`paper/paper.pdf`](paper/paper.pdf) (SHA-256 `68e987d5697c98158f95fa5431d69db413f3ad8fdfb0f500325a809ac8d2799a`)
 - **Zenodo DOI (`v1.1.0`):** [`10.5281/zenodo.25332921`](https://doi.org/10.5281/zenodo.25332921) (evergreen concept DOI: [`10.5281/zenodo.25052809`](https://doi.org/10.5281/zenodo.25052809); historical `v1.0.0`: [`10.5281/zenodo.25052810`](https://doi.org/10.5281/zenodo.25052810))
 
 ## Abstract
